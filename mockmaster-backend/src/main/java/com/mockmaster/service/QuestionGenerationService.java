@@ -6,6 +6,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mockmaster.dto.AddQuestionRequest;
@@ -203,9 +204,12 @@ public class QuestionGenerationService {
                 questions.add(request);
             }
 
-        } catch (Exception e) {
-            log.error("Failed to parse Gemini response: {}", e.getMessage());
+        } catch (JsonProcessingException e) {
+            log.error("Failed to parse Gemini response JSON: {}", e.getMessage());
             throw new RuntimeException("Failed to parse Gemini response: " + e.getMessage(), e);
+        } catch (RuntimeException e) {
+            // Re-throw RuntimeExceptions (e.g., from extractJsonArray or validation)
+            throw e;
         }
 
         return questions;
