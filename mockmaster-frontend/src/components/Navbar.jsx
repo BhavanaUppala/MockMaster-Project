@@ -1,34 +1,45 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 export default function Navbar() {
-  const navigate = useNavigate();
-  const user = JSON.parse(localStorage.getItem("mockmaster_user") || "null");
-
-  function logout() {
-    localStorage.removeItem("mockmaster_user");
-    navigate("/");
-  }
+  const { role, user, logout } = useAuth();
+{role === "STUDENT" && (
+  <>
+    <Link to="/student">Student</Link>
+    <Link to="/history">My Attempts</Link>
+  </>
+)}
+{role === "TEACHER" && (<Link to="/teacher">Teacher</Link>)}
 
   return (
-    <div className="navbar">
-      <div style={{display:"flex", alignItems:"center"}}>
-        <div style={{fontWeight:700, marginRight:12}}>MockMaster</div>
-        <Link to="/">Home</Link>
-        <Link to="/teacher" style={{marginLeft:8}}>Teacher</Link>
-        <Link to="/student" style={{marginLeft:8}}>Student</Link>
-        <Link to="/history" style={{marginLeft:8}}>My Attempts</Link>
-      </div>
+    <nav style={{ background: "#0d6efd", padding: 10, color: "#fff" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+        <Link to="/" style={{ color: "#fff", fontWeight: 700, marginRight: 12 }}>MockMaster</Link>
 
-      <div style={{display:"flex", alignItems:"center"}}>
-        {user ? (
+        {role === "TEACHER" && (
           <>
-            <div style={{marginRight:12}} className="small">Hi, {user.name}</div>
-            <button className="btn" onClick={logout}>Logout</button>
+            <Link to="/teacher" style={{ color: "#fff" }}>Teacher</Link>
           </>
-        ) : (
-          <Link to="/login"><button className="btn">Login</button></Link>
         )}
+
+        {role === "STUDENT" && (
+          <>
+            <Link to="/student" style={{ color: "#fff" }}>Student</Link>
+            <Link to="/history" style={{ color: "#fff" }}>My Attempts</Link>
+          </>
+        )}
+
+        <div style={{ marginLeft: "auto" }}>
+          {role ? (
+            <>
+              <span style={{ marginRight: 12 }}>Hi, {user?.identifier ?? user?.name ?? "User"}</span>
+              <button className="btn" onClick={() => { logout(); window.location = "/"; }}>Logout</button>
+            </>
+          ) : (
+            <Link to="/login?role=STUDENT" style={{ color: "#fff', marginRight: 12" }}>Login</Link>
+          )}
+        </div>
       </div>
-    </div>
+    </nav>
   );
 }

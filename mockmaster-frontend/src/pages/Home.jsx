@@ -1,23 +1,21 @@
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+
 export default function Home() {
+  const nav = useNavigate();
+
   return (
     <div className="container">
       <h1>Welcome to MockMaster</h1>
-      <p className="small">Create quizzes, auto-generate questions with Gemini, and let students take them with instant scoring.</p>
+      <p>Practice quizzes — teachers create quizzes, students take them.</p>
 
-      <div style={{display:"flex",gap:12, marginTop:18}}>
-        <Link to="/teacher"><button className="btn">Go to Teacher</button></Link>
-        <Link to="/student"><button className="btn">Go to Student</button></Link>
-      </div>
+      <div style={{ display: "flex", gap: 20, marginTop: 20 }}>
+        <button className="btn" onClick={() => nav("/login?role=TEACHER")}>
+          Login as Teacher
+        </button>
 
-      <div style={{marginTop:20}}>
-        <h3>How it works</h3>
-        <ul>
-          <li>Create a quiz (teacher)</li>
-          <li>Generate questions using AI</li>
-          <li>Approve (publish) questions</li>
-          <li>Students take quiz and see scores</li>
-        </ul>
+        <button className="btn" onClick={() => nav("/login?role=STUDENT")}>
+          Login as Student
+        </button>
       </div>
     </div>
   );

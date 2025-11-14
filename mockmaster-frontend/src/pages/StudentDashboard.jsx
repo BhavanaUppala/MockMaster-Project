@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
 import { apiGet } from "../api";
 import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 export default function StudentDashboard() {
   const [quizzes, setQuizzes] = useState([]);
+  const { role } = useAuth();
+if (role !== "STUDENT") return <p>Access denied</p>;
 
   useEffect(() => {
     apiGet("/quizzes").then(setQuizzes);
