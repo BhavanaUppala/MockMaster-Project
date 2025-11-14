@@ -1,0 +1,68 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  margin: 0;
+  padding: 0;
+}
+
+nav {
+  background: #0057e7;
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+.container {
+  max-width: 900px;
+  margin: 25px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+}
+
+.button {
+  background: #0057e7;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #0041ad;
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 15px;
+  margin: 10px 0;
+  box-shadow: 0px 2px 4px rgba(0,0,0,0.1);
+}
+/* add to src/index.css */
+.navbar {
+  background: #0057e7;
+  color: white;
+  padding: 12px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.navbar a { color: white; margin-left:12px; text-decoration:none; }
+.container { max-width:900px; margin:24px auto; padding:16px; background:white; border-radius:8px; }
+.btn { background:#0057e7; color:white; border:none; padding:8px 12px; border-radius:6px; cursor:pointer; }
+.btn:disabled { opacity:0.6; cursor:not-allowed; }
+.card { padding:12px; margin:10px 0; border-radius:6px; box-shadow:0 2px 6px rgba(0,0,0,0.06); }
+.small { font-size:0.9rem; color:#666; }
+.toast-wrap { position:fixed; top:16px; right:16px; z-index:9999; }
+.toast { background:#111; color:white; padding:10px 14px; border-radius:6px; margin-bottom:8px; opacity:0.95; }
+.spinner { display:inline-block; width:18px; height:18px; border:3px solid rgba(0,0,0,0.12); border-top-color:#0057e7; border-radius:50%; animation:spin 0.9s linear infinite; vertical-align:middle; }
+@keyframes spin { to { transform: rotate(360deg); } }
